@@ -1,0 +1,50 @@
+# Requirements for KeysightScope project
+
+# LLM backend
+google-generativeai>=0.8.0
+
+# Instrument control
+pyvisa>=1.15.0
+pyvisa-py>=0.8.0
+
+# Data processing and plotting
+numpy>=1.20.0
+matplotlib>=3.5.0
+pandas>=1.3.0  # For data analysis and CSV export
+scipy>=1.7.0  # Optional but recommended for peak finding
+
+# Voice input (optional)
+SpeechRecognition>=3.10.0
+# Audio backend options (choose one):
+# Option 1: sounddevice (recommended, works with Python 3.14)
+sounddevice>=0.4.0
+# Option 2: PyAudio (may have DLL issues on Windows with Python 3.14)
+# Note: PyAudio installation on Windows may require:
+# 1. Install Microsoft C++ Build Tools, OR
+# 2. Use pre-built wheel: pip install pipwin && pipwin install pyaudio
+
+# Vosk for speech-to-text (recommended - faster than Whisper, fully offline)
+# Note: Requires downloading a model file separately
+# Download models from: https://alphacephei.com/vosk/models
+# Recommended: vosk-model-small-en-us-0.15 (39MB) for fast processing
+# Or: vosk-model-en-us-0.22 (1.8GB) for better accuracy
+# Extract model to current directory or specify model_path
+vosk>=0.3.45
+
+# OpenAI Whisper for speech-to-text (optional, slower but more accurate)
+# Note: Requires ffmpeg to be installed on the system
+# Windows: Download from https://ffmpeg.org/download.html and add to PATH
+# Or use: winget install ffmpeg (Windows 10/11)
+# Or use: choco install ffmpeg (if Chocolatey is installed)
+# openai-whisper>=20231117
+
+# Voice Activity Detection for continuous listening mode (optional)
+# Note: On Windows, requires Microsoft C++ Build Tools to compile
+# Install from: https://visualstudio.microsoft.com/visual-cpp-build-tools/
+# Or use conda: conda install -c conda-forge webrtcvad
+# If not installed, the system will fall back to fixed-duration recording mode
+# webrtcvad>=2.0.10
+
+# For Google Cloud Speech-to-Text (alternative, optional)
+# google-cloud-speech>=2.0.0
+
